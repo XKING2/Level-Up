@@ -939,3 +939,256 @@ body.fantasy-site .whatsapp-float{z-index:90}
  .fantasy-loading{top:40px!important;right:16px!important}
  .fantasy-scene-count{right:73px!important}
 }
+
+/* ==========================================================
+   LEVELUP STATIC CINEMATIC HERO — NO WEBGL / NO RENDER LOOP
+   Dragon travels around the castle with a lightweight CSS motion path.
+   ========================================================== */
+:root{
+  --fantasy-paper:#f7f5ef;
+  --fantasy-ink:#20304f;
+  --fantasy-muted:#68748d;
+  --fantasy-lavender:#aeb8e8;
+  --fantasy-peach:#f3c7ab;
+  --fantasy-gold:#f1d5a4;
+  --fantasy-olive:#83985a;
+}
+body.fantasy-site{background:var(--fantasy-paper);color:var(--fantasy-ink);font-family:'DM Sans',Arial,sans-serif}
+body.fantasy-site .site-shell{overflow:clip;background:var(--fantasy-paper)}
+body.fantasy-site .ambient-canvas,body.fantasy-site .cursor-aura{display:none!important}
+body.fantasy-site .site-header{
+  position:sticky;top:0;z-index:80;background:rgba(246,247,250,.88);
+  backdrop-filter:blur(16px) saturate(1.15);border-bottom:1px solid rgba(44,58,96,.12);
+  box-shadow:0 7px 28px rgba(64,75,117,.035)
+}
+body.fantasy-site .site-header.is-scrolled{background:rgba(248,248,249,.96);border-color:rgba(44,58,96,.16);box-shadow:0 10px 30px rgba(64,75,117,.07)}
+body.fantasy-site .brand{color:#192541}
+body.fantasy-site .brand-accent{color:#819b54}
+body.fantasy-site .brand small{color:#7b8294}
+body.fantasy-site .brand-mark{border-color:rgba(111,143,77,.5);background:rgba(148,176,111,.12)}
+body.fantasy-site .brand-mark span{background:#7e9852}
+body.fantasy-site .nav-links{color:#515c75}
+body.fantasy-site .nav-links a{color:inherit}
+body.fantasy-site .nav-links a:hover,body.fantasy-site .nav-links a.active:not(.nav-cta){color:#708c42}
+body.fantasy-site .nav-links .nav-cta{color:#24304b;border:1px solid rgba(41,55,88,.32);border-radius:4px;background:rgba(255,255,255,.45);padding:11px 17px}
+body.fantasy-site .nav-links .nav-cta:hover{background:#25314c;color:#fff;border-color:#25314c}
+body.fantasy-site .nav-orders-button{color:#293653;border:1px solid rgba(41,55,88,.18);border-radius:4px;background:rgba(255,255,255,.4)}
+body.fantasy-site .nav-orders-button svg{stroke:#607b4a}
+body.fantasy-site .menu-toggle span{background:#24304b}
+body.fantasy-site .scroll-progress span{background:linear-gradient(90deg,#95b86b,#9ba9dc,#e9b38d);box-shadow:0 0 12px rgba(135,164,105,.35)}
+
+/* Hero sky and soft clouds. All decorative movement is CSS-only. */
+.fantasy-hero{position:relative;height:135vh;min-height:760px;background:linear-gradient(180deg,#849cdd 0%,#b8c2e8 34%,#d8c7e7 65%,#f7d9c1 100%);isolation:isolate}
+.fantasy-hero-pin{
+  position:sticky;top:78px;height:calc(100svh - 78px);min-height:640px;overflow:hidden;isolation:isolate;
+  background:
+    radial-gradient(ellipse at 72% 25%,rgba(255,238,190,.72),transparent 26%),
+    radial-gradient(ellipse at 15% 68%,rgba(255,183,164,.35),transparent 38%),
+    linear-gradient(180deg,#849cdd 0%,#b8c2e8 34%,#d8c7e7 65%,#f7d9c1 100%);
+}
+.fantasy-sky{position:absolute;z-index:-4;inset:-10%;background:radial-gradient(ellipse at 72% 35%,rgba(255,246,218,.62),transparent 30%),radial-gradient(ellipse at 24% 76%,rgba(255,196,172,.48),transparent 34%);filter:blur(24px);animation:skyDrift 24s ease-in-out infinite alternate}
+@keyframes skyDrift{to{transform:translate3d(1.2%,-1%,0) scale(1.04)}}
+.fantasy-cloud{position:absolute;z-index:-2;pointer-events:none;border-radius:50%;filter:blur(23px);opacity:.75;background:radial-gradient(ellipse at 22% 52%,rgba(255,231,208,.96) 0 13%,transparent 35%),radial-gradient(ellipse at 44% 42%,rgba(255,207,185,.9) 0 18%,transparent 43%),radial-gradient(ellipse at 67% 58%,rgba(255,240,220,.94) 0 16%,transparent 40%),radial-gradient(ellipse at 84% 42%,rgba(255,205,185,.76) 0 14%,transparent 38%)}
+.fantasy-cloud-a{width:62vw;height:33vh;left:-14vw;top:31%;animation:cloudFloatA 34s ease-in-out infinite alternate}
+.fantasy-cloud-b{width:56vw;height:36vh;right:-15vw;top:18%;opacity:.68;animation:cloudFloatB 42s ease-in-out infinite alternate}
+.fantasy-cloud-c{width:110vw;height:25vh;left:-8vw;bottom:-7%;opacity:.88;filter:blur(30px);animation:cloudFloatA 46s ease-in-out infinite alternate-reverse}
+@keyframes cloudFloatA{to{transform:translate3d(2vw,-1vh,0) scale(1.03)}}
+@keyframes cloudFloatB{to{transform:translate3d(-2vw,1vh,0) scale(1.04)}}
+.fantasy-sun-glow{position:absolute;z-index:-3;width:min(42vw,600px);aspect-ratio:1;right:1%;top:9%;border-radius:50%;background:radial-gradient(circle,rgba(255,248,225,.92) 0 18%,rgba(255,221,177,.34) 44%,transparent 72%);filter:blur(9px);pointer-events:none}
+.fantasy-stars{position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.35;background-image:radial-gradient(circle,rgba(255,255,255,.8) 1px,transparent 1.7px);background-size:79px 73px;mask-image:linear-gradient(180deg,black,transparent 84%)}
+
+/* Three 3D-rendered transparent cutouts. No canvas, GLB, or JavaScript scene. */
+.fantasy-static-scene{position:absolute;z-index:1;inset:0;pointer-events:none;user-select:none;overflow:hidden}
+.fantasy-castle-art{
+  position:absolute;z-index:1;left:50%;bottom:-13%;width:clamp(520px,57vw,900px);height:auto;
+  transform:translateX(-50%);object-fit:contain;filter:drop-shadow(0 26px 28px rgba(67,65,93,.16));
+  animation:castleHover 15s ease-in-out infinite;
+}
+@keyframes castleHover{0%,100%{translate:0 0}50%{translate:0 -7px}}
+.fantasy-dragon-art{
+  position:absolute;z-index:3;left:0;top:0;width:clamp(190px,23vw,390px);height:auto;object-fit:contain;
+  offset-path:ellipse(35% 25% at 65% 62%);offset-anchor:center;offset-rotate:auto;
+  animation:dragonOrbit 28s linear infinite;
+  filter:drop-shadow(0 14px 18px rgba(37,50,80,.18));
+  will-change:offset-distance;
+}
+@keyframes dragonOrbit{from{offset-distance:0%}to{offset-distance:100%}}
+.fantasy-knight-art{
+  position:absolute;z-index:4;left:4.5%;bottom:-9%;width:clamp(230px,25vw,420px);height:auto;
+  object-fit:contain;object-position:center bottom;
+  filter:drop-shadow(0 20px 22px rgba(39,47,73,.22));
+}
+.fantasy-top-meta{
+  position:absolute;z-index:10;top:25px;left:clamp(22px,5vw,76px);right:clamp(22px,5vw,76px);
+  display:flex;justify-content:space-between;gap:18px;color:rgba(31,43,75,.82);
+  font-size:8px;font-weight:800;letter-spacing:2.1px;text-transform:uppercase;
+}
+.fantasy-top-meta i{color:#8fa35d;font-style:normal;padding:0 5px}
+.fantasy-top-meta b{color:#d49b76}
+.fantasy-hero-copy{
+  position:absolute;z-index:12;top:7.2%;left:50%;width:min(720px,78vw);
+  transform:translateX(-50%);text-align:center;
+}
+.fantasy-hero-copy::before{
+  content:"";position:absolute;z-index:-1;inset:-22px -85px -18px;border-radius:50%;
+  background:radial-gradient(ellipse,rgba(170,184,228,.40),rgba(170,184,228,.13) 48%,transparent 75%);
+  filter:blur(17px);pointer-events:none;
+}
+.fantasy-kicker{display:flex;align-items:center;justify-content:center;gap:9px;color:#f9f7f1;text-shadow:0 1px 8px rgba(50,66,109,.3);font-size:8px;font-weight:800;letter-spacing:2.5px}
+.fantasy-kicker span{width:6px;height:6px;border-radius:50%;background:#e9d5a5;box-shadow:0 0 12px #fff0c9}
+.fantasy-title{margin:13px 0 2px;color:#fffdf8;font:400 clamp(76px,10.5vw,142px)/.86 'Cormorant Garamond',Georgia,serif;letter-spacing:-.065em;text-shadow:0 4px 24px rgba(49,61,104,.22)}
+.fantasy-title span{color:#f6d9a3}
+.fantasy-subtitle{margin:12px 0 6px;color:#344365;font:600 clamp(13px,1.55vw,18px)/1.35 'DM Sans',Arial,sans-serif}
+.fantasy-description{max-width:430px;margin:0 auto;color:rgba(43,57,90,.84);font-size:11px;line-height:1.8}
+.fantasy-hero-actions{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:17px}
+.fantasy-button{display:inline-flex;justify-content:center;align-items:center;gap:20px;min-height:41px;padding:10px 17px;border:1px solid rgba(36,49,79,.25);border-radius:3px;font-size:9px;font-weight:800;letter-spacing:1px;text-transform:uppercase;transition:transform .2s,background .2s,border-color .2s,box-shadow .2s}
+.fantasy-button:hover{transform:translateY(-3px)}
+.fantasy-button-primary{background:#fffdf8;color:#283552;border-color:#fffdf8;box-shadow:0 9px 26px rgba(54,63,102,.12)}
+.fantasy-button-primary:hover{background:#f7e7cf;box-shadow:0 12px 32px rgba(54,63,102,.18)}
+.fantasy-button-primary span{color:#78964b;font-size:14px}
+.fantasy-button-ghost{color:#293756;background:rgba(255,255,255,.19);backdrop-filter:blur(8px)}
+.fantasy-button-ghost:hover{background:rgba(255,255,255,.42);border-color:rgba(36,49,79,.42)}
+.fantasy-side-caption{position:absolute;z-index:12;left:clamp(22px,5vw,76px);bottom:42px;display:flex;align-items:center;gap:12px;color:#354568;font-size:8px;font-weight:800;letter-spacing:2px}
+.fantasy-caption-line{width:42px;height:1px;background:#819d55}
+.fantasy-scroll-cue{position:absolute;z-index:12;left:50%;bottom:22px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;color:rgba(47,61,93,.75);font-size:7px;font-weight:800;letter-spacing:2px}
+.fantasy-scroll-mouse{display:inline-flex;justify-content:center;width:14px;height:21px;border:1px solid rgba(47,61,93,.54);border-radius:9px;padding-top:4px}
+.fantasy-scroll-mouse i{width:2px;height:4px;border-radius:2px;background:#718d4b;animation:scrollDot 1.35s ease-in-out infinite}
+@keyframes scrollDot{0%{transform:translateY(0);opacity:1}85%,100%{transform:translateY(7px);opacity:0}}
+.fantasy-scene-count{position:absolute;z-index:12;right:clamp(22px,5vw,76px);bottom:39px;color:rgba(47,61,93,.6);font:600 10px 'Space Grotesk',sans-serif;letter-spacing:1px}
+.fantasy-scene-count strong{color:#354768;font-size:15px}
+
+/* Rest of landing: consistent ivory, lavender, peach, and blue fantasy identity. */
+body.fantasy-site .ticker{background:#26365a;border-block:1px solid rgba(255,255,255,.12)}
+body.fantasy-site .ticker-track{color:#f6f3eb}
+body.fantasy-site .ticker-track b{color:#f3c99d}
+body.fantasy-site .section{color:var(--fantasy-ink);padding-top:104px;padding-bottom:104px}
+body.fantasy-site .eyebrow{color:#78904d}
+body.fantasy-site .section-heading h2,body.fantasy-site .about-copy h2,body.fantasy-site .why-layout h2,body.fantasy-site .faq-heading h2{color:#1d2b49;font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(38px,4.6vw,58px);font-weight:500;line-height:1.02;letter-spacing:-1.4px}
+body.fantasy-site .section-heading h2 span,body.fantasy-site .about-copy h2 span,body.fantasy-site .why-layout h2 span,body.fantasy-site .faq-heading h2 span,body.fantasy-site .contact-copy h2 span{color:#829a55}
+body.fantasy-site .section-heading>p{color:#69748a;font-size:12px;line-height:1.9}
+body.fantasy-site .service-card{min-height:328px;padding:28px 27px;border:1px solid rgba(44,59,95,.12);border-radius:3px;background:linear-gradient(150deg,#fffefa,#f0f1f5);box-shadow:0 16px 46px rgba(60,72,109,.055)}
+body.fantasy-site .service-card:hover{border-color:rgba(129,155,84,.48);box-shadow:0 24px 55px rgba(60,72,109,.11)}
+body.fantasy-site .service-featured{background:linear-gradient(145deg,#f0f2e8,#fffdf7);border-color:rgba(129,155,84,.36)}
+body.fantasy-site .service-card h3{color:#202d49;font-family:'Cormorant Garamond',Georgia,serif;font-size:25px;font-weight:600}
+body.fantasy-site .service-card p{color:#68738a;min-height:67px;font-size:11px}
+body.fantasy-site .service-price{color:#68738a}
+body.fantasy-site .service-price strong{color:#263553;font-size:21px}
+body.fantasy-site .service-price small{color:#858ca0}
+body.fantasy-site .service-icon{background:#e8eedf;color:#728d47}
+body.fantasy-site .service-icon.purple{background:#efecfa;color:#8278b2}
+body.fantasy-site .service-icon.orange{background:#faeee1;color:#bd8654}
+body.fantasy-site .service-tag{background:#e8efdd;color:#67833d}
+body.fantasy-site .tag-muted{background:#eeeff4;color:#767f96}
+body.fantasy-site .text-link{color:#718d48}
+body.fantasy-site .small-note{color:#788198;opacity:1}
+body.fantasy-site .about-band{background:radial-gradient(ellipse at 16% 22%,rgba(255,255,255,.78),transparent 40%),radial-gradient(ellipse at 90% 85%,rgba(245,203,178,.35),transparent 38%),linear-gradient(110deg,#e9eaf4,#e2e7f2 52%,#f5e9dc);border-block:1px solid rgba(47,62,101,.09)}
+body.fantasy-site .about-layout{gap:74px;padding-top:92px;padding-bottom:92px}
+body.fantasy-site .about-visual{border:1px solid rgba(57,73,117,.13);border-radius:3px;background:radial-gradient(circle at 50% 42%,rgba(255,255,255,.78),transparent 50%),linear-gradient(145deg,#d6def1,#f4e8dd);box-shadow:inset 0 1px rgba(255,255,255,.8),0 22px 55px rgba(72,83,123,.08)}
+body.fantasy-site .about-visual:before,body.fantasy-site .about-visual:after{border-color:rgba(126,151,91,.25)}
+body.fantasy-site .about-big-number{color:#314364;text-shadow:0 0 35px rgba(126,151,91,.16)}
+body.fantasy-site .about-big-number span{color:#849c57}
+body.fantasy-site .about-caption{color:#6e7890}
+body.fantasy-site .about-copy>p{color:#66718a;font-size:12px;line-height:1.95}
+body.fantasy-site .value-list strong{color:#2b3856;font-size:12px}
+body.fantasy-site .value-list small{color:#7b8498;font-size:10px}
+body.fantasy-site .value-list>div>span{color:#859c58}
+body.fantasy-site .step-card{border:1px solid rgba(44,59,95,.12);border-radius:3px;background:linear-gradient(145deg,#fffefa,#f0f2f7);box-shadow:0 13px 38px rgba(60,72,109,.045)}
+body.fantasy-site .step-card:hover{border-color:rgba(129,155,84,.42);box-shadow:0 19px 42px rgba(60,72,109,.09)}
+body.fantasy-site .step-number{color:#9aa2b2}
+body.fantasy-site .step-card:hover .step-number{color:#78934e}
+body.fantasy-site .step-icon{background:#e9eef5;border-color:rgba(106,129,177,.2);color:#718a52}
+body.fantasy-site .step-card h3{color:#263452;font-family:'Cormorant Garamond',Georgia,serif;font-size:22px}
+body.fantasy-site .step-card p{color:#737e92;font-size:11px}
+body.fantasy-site .why-section{padding:88px 0;background:linear-gradient(112deg,#d8def1 0%,#dfe0f1 48%,#f2ddd1 100%);border-block:1px solid rgba(47,62,101,.1)}
+body.fantasy-site .why-layout h2{color:#202e4a}
+body.fantasy-site .why-intro{color:#66728a;font-size:12px;line-height:1.9}
+body.fantasy-site .why-item{border:1px solid rgba(47,62,101,.1);border-radius:3px;background:rgba(255,255,255,.48);backdrop-filter:blur(9px)}
+body.fantasy-site .why-item:hover{background:rgba(255,255,255,.74);border-color:rgba(129,155,84,.36)}
+body.fantasy-site .why-item>span{background:#edf0e4;color:#7d9650}
+body.fantasy-site .why-item strong{color:#293755}
+body.fantasy-site .why-item p{color:#6b7790}
+body.fantasy-site .faq-list{border-top-color:rgba(42,57,93,.16)}
+body.fantasy-site .faq-list details{border-bottom-color:rgba(42,57,93,.16)}
+body.fantasy-site .faq-list summary{color:#273552;font-size:12px}
+body.fantasy-site .faq-list summary span{border-color:rgba(129,155,84,.24);color:#809953}
+body.fantasy-site .faq-list details p{color:#6b7790;font-size:11px}
+body.fantasy-site .contact-card{border:1px solid rgba(255,255,255,.24);border-radius:3px;background:radial-gradient(ellipse at 90% 0,rgba(241,193,164,.25),transparent 42%),linear-gradient(112deg,#273b62,#3c4c77 64%,#68799e);box-shadow:0 23px 65px rgba(54,67,105,.13)}
+body.fantasy-site .contact-card::before{background:linear-gradient(115deg,transparent 10%,rgba(255,247,222,.16) 48%,transparent 80%)}
+body.fantasy-site .contact-glow{background:rgba(248,210,171,.2)}
+body.fantasy-site .contact-copy h2{color:#fffdf7;font-family:'Cormorant Garamond',Georgia,serif;font-weight:500}
+body.fantasy-site .contact-copy h2 span{color:#e6d9a9}
+body.fantasy-site .contact-copy>p{color:#e0e4ef}
+body.fantasy-site .contact-action small{color:#d4dced}
+body.fantasy-site .button-light{background:#fffdf7;color:#283b60;border-radius:3px}
+body.fantasy-site .button-light:hover{background:#f2e2cc}
+body.fantasy-site .footer{background:#202c49;border-top:1px solid rgba(255,255,255,.12)}
+body.fantasy-site .footer-brand{color:#fffdf7}
+body.fantasy-site .footer-brand small{color:#c3cce0}
+body.fantasy-site .footer-main>p{color:#c3cce0}
+body.fantasy-site .footer-bottom{border-top-color:rgba(255,255,255,.12);color:#aab5cc}
+body.fantasy-site .back-top{color:#d8e4b4}
+body.fantasy-site .back-top:hover{color:#fff4d4}
+body.fantasy-site .order-modal,body.fantasy-site .my-orders-dialog{color:#f4f7ff;background:linear-gradient(150deg,#17263d,#0d1729)}
+body.fantasy-site .payment-success-card{color:#f4fbff}
+body.fantasy-site .toast{background:#17283a;color:#dcfff7}
+body.fantasy-site .whatsapp-float{z-index:90}
+
+@media(max-width:900px){
+  .fantasy-hero-copy{width:min(700px,84vw);top:8.5%}
+  .fantasy-title{font-size:clamp(78px,13vw,132px)}
+  .fantasy-castle-art{width:68vw;left:52%;bottom:-8%}
+  .fantasy-dragon-art{width:clamp(170px,28vw,320px);offset-path:ellipse(37% 22% at 67% 64%)}
+  .fantasy-knight-art{left:1.5%;width:30vw;bottom:-6%}
+}
+@media(max-width:700px){
+  body.fantasy-site .nav{height:68px}
+  body.fantasy-site .nav-links{top:68px;background:rgba(246,247,250,.97);border-bottom:1px solid rgba(44,58,96,.14);box-shadow:0 18px 38px rgba(48,60,97,.09)}
+  body.fantasy-site .nav-links a{color:#34415e}
+  body.fantasy-site .nav-links .nav-cta{color:#24304b}
+  .fantasy-hero{height:115vh;min-height:700px}
+  .fantasy-hero-pin{top:68px;height:calc(100svh - 68px);min-height:610px}
+  .fantasy-top-meta{top:16px;left:17px;right:17px;font-size:6px;letter-spacing:1.15px}
+  .fantasy-top-meta span:last-child{display:none}
+  .fantasy-hero-copy{top:10%;width:calc(100% - 28px)}
+  .fantasy-kicker{font-size:6px;letter-spacing:1.6px}
+  .fantasy-title{font-size:clamp(64px,16vw,104px);margin:12px 0 1px}
+  .fantasy-subtitle{font-size:11px;margin:9px 0 5px}
+  .fantasy-description{max-width:310px;font-size:8px;line-height:1.6}
+  .fantasy-hero-actions{gap:8px;margin-top:13px;flex-wrap:wrap}
+  .fantasy-button{min-height:36px;padding:8px 11px;gap:10px;font-size:7px}
+  .fantasy-castle-art{width:104vw;left:53%;bottom:-4%}
+  .fantasy-dragon-art{width:clamp(165px,44vw,250px);offset-path:ellipse(39% 20% at 66% 68%);animation-duration:34s}
+  .fantasy-knight-art{width:42vw;left:-3%;bottom:-5%}
+  .fantasy-side-caption{left:16px;bottom:28px;font-size:5px;letter-spacing:1.2px;gap:7px}
+  .fantasy-caption-line{width:20px}
+  .fantasy-scroll-cue{bottom:9px;font-size:5px;letter-spacing:.7px;gap:6px}
+  .fantasy-scroll-mouse{width:11px;height:17px}
+  .fantasy-scene-count{right:15px;bottom:25px;font-size:7px}
+  .fantasy-scene-count strong{font-size:11px}
+  body.fantasy-site .section{padding-top:72px;padding-bottom:72px}
+  body.fantasy-site .section-heading{display:block;margin-bottom:30px}
+  body.fantasy-site .section-heading>p{margin-top:14px}
+  body.fantasy-site .section-heading h2,body.fantasy-site .about-copy h2,body.fantasy-site .why-layout h2,body.fantasy-site .faq-heading h2{font-size:clamp(36px,10vw,46px)}
+  body.fantasy-site .service-grid,body.fantasy-site .steps-grid{grid-template-columns:1fr}
+  body.fantasy-site .service-card{min-height:0;padding:23px}
+  body.fantasy-site .service-card p{min-height:0}
+  body.fantasy-site .about-layout{grid-template-columns:1fr;gap:31px;padding:66px 0}
+  body.fantasy-site .about-visual{min-height:250px}
+  body.fantasy-site .about-big-number{font-size:83px}
+  body.fantasy-site .why-section{padding:68px 0}
+  body.fantasy-site .why-layout{grid-template-columns:1fr;gap:26px}
+  body.fantasy-site .faq-heading{display:block}
+  body.fantasy-site .faq-list{margin-left:0}
+  body.fantasy-site .contact-section{padding:0 0 68px}
+  body.fantasy-site .contact-card{display:block;padding:34px 25px}
+  body.fantasy-site .contact-action{align-items:flex-start;margin-top:24px}
+  body.fantasy-site .footer-main{flex-wrap:wrap;gap:16px}
+  body.fantasy-site .footer-main>p{order:3;flex-basis:100%}
+  body.fantasy-site .form-row{grid-template-columns:1fr;gap:0}
+}
+@media(prefers-reduced-motion:reduce){
+  .fantasy-sky,.fantasy-cloud,.fantasy-castle-art,.fantasy-dragon-art,.fantasy-scroll-mouse i{animation:none!important}
+  .fantasy-dragon-art{offset-path:none;left:auto;right:6%;top:50%;transform:translateY(-50%);width:32vw}
+  .fantasy-hero{height:auto;min-height:650px}
+  .fantasy-hero-pin{position:relative;top:auto;height:calc(100svh - 68px);min-height:650px}
+}
