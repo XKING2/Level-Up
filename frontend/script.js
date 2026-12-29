@@ -1139,37 +1139,3 @@
 
   updateQuote();
 })();
-
-
-  // Auren-inspired cinematic hero: map scroll progress to the background video.
-  (() => {
-    const stage = document.getElementById("aurenHero");
-    const video = document.getElementById("aurenVideo");
-    if (!stage || !video || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    let duration = 0, framePending = false, lastTarget = -1;
-    const setDuration = () => { if (Number.isFinite(video.duration) && video.duration > 0) duration = video.duration; };
-    video.addEventListener("loadedmetadata", setDuration, { once: true });
-    if (video.readyState >= 1) setDuration();
-    const update = () => {
-      framePending = false;
-      if (!duration) return;
-      const rect = stage.getBoundingClientRect();
-      const travel = Math.max(1, stage.offsetHeight - window.innerHeight);
-      const progress = Math.min(1, Math.max(0, -rect.top / travel));
-      const target = progress * duration;
-      if (Math.abs(target - lastTarget) > 0.06 && !video.seeking) {
-        lastTarget = target;
-        try { video.currentTime = target; } catch (error) { /* metadata may still be settling */ }
-      }
-      stage.style.setProperty("--hero-progress", progress.toFixed(4));
-    };
-    const requestUpdate = () => {
-      if (framePending) return;
-      framePending = true;
-      window.requestAnimationFrame(update);
-    };
-    window.addEventListener("scroll", requestUpdate, { passive: true });
-    window.addEventListener("resize", requestUpdate);
-    video.addEventListener("loadedmetadata", requestUpdate);
-    requestUpdate();
-  })();
