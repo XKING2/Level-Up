@@ -2726,3 +2726,13 @@ body.fantasy-site {
   }
   #orderForm .form-row { grid-template-columns: minmax(0, 1fr); gap: 11px; }
 }
+
+
+/* User-provided LEVELUP cinematic hero video poster and reduced-motion fallback. */
+.fantasy-static-scene {
+  background: #b8bdd5 url("assets/levelup-hero-poster.webp") center 48% / cover no-repeat;
+}
+@media (prefers-reduced-motion: reduce) {
+  .fantasy-static-scene { background-image: url("assets/levelup-hero-poster.webp"); }
+  .fantasy-hero-video { display: none; }
+}
