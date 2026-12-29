@@ -9,7 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" /> 
-<link rel="stylesheet" href="style.css" />
+<link rel="preload" as="image" href="assets/levelup-hero-poster.webp" fetchpriority="high" />
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body class="fantasy-site">
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"><span></span></div>
@@ -59,7 +60,7 @@
             loop
             playsinline
             preload="auto"
-            poster="assets/levelup-hero.svg"
+            poster="assets/levelup-hero-poster.webp"
             aria-hidden="true"
           >
             <source src="assets/levelup-hero-loop.mp4" type="video/mp4" />
