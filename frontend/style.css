@@ -2457,3 +2457,130 @@ body.fantasy-site {
 .method-qris { background: #f4eee0; color: #98753c; }
 .method-va { background: #e9edf5; color: #596b8c; }
 .method-wallet { background: #e9efe6; color: #627a58; }
+
+
+/* Hero finishing pass: transparent editorial title over the animated scene. */
+.fantasy-static-scene {
+  background: #b8bdd5 url("assets/levelup-hero.svg") center 48% / cover no-repeat;
+}
+.fantasy-hero-art,
+.fantasy-hero-video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 50%;
+}
+.fantasy-hero-copy {
+  top: clamp(112px, 16.5%, 170px);
+  left: clamp(32px, 8.5vw, 145px);
+  width: min(610px, 46vw);
+  max-width: 610px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.fantasy-kicker {
+  margin-bottom: 10px;
+  color: #44503d;
+  text-shadow: 0 1px 18px rgba(247, 245, 239, .7);
+}
+.fantasy-title {
+  color: #273650;
+  font-family: var(--serif);
+  font-size: clamp(76px, 7.7vw, 112px);
+  font-weight: 600;
+  letter-spacing: -.075em;
+  line-height: .88;
+  text-shadow: 0 2px 24px rgba(247, 245, 239, .56);
+}
+.fantasy-title span { color: #b58d55; }
+.fantasy-subtitle {
+  max-width: 450px;
+  margin: 13px 0 8px;
+  color: #35445f;
+  font-family: var(--serif);
+  font-size: clamp(24px, 2.5vw, 34px);
+  font-weight: 600;
+  line-height: 1.12;
+  text-shadow: 0 2px 18px rgba(247, 245, 239, .74);
+}
+.fantasy-description {
+  max-width: 420px;
+  margin: 0;
+  color: #4c5870;
+  font-size: 12px;
+  line-height: 1.65;
+  text-shadow: 0 1px 15px rgba(247, 245, 239, .82);
+}
+.fantasy-hero-actions { margin-top: 17px; }
+.fantasy-button-primary {
+  background: #26344e;
+  box-shadow: 0 8px 22px rgba(32, 43, 66, .16);
+}
+.fantasy-button-ghost {
+  border-color: rgba(39, 52, 76, .32);
+  background: rgba(247, 245, 239, .24);
+  color: #26344e;
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+@media (max-width: 820px) {
+  .fantasy-hero-copy {
+    top: 90px;
+    left: 26px;
+    width: min(560px, calc(100% - 52px));
+    max-width: none;
+    padding: 0;
+  }
+  .fantasy-title { font-size: clamp(68px, 11vw, 92px); }
+  .fantasy-subtitle { font-size: clamp(24px, 4.5vw, 30px); }
+  .fantasy-description { max-width: 460px; font-size: 11px; }
+}
+@media (max-width: 560px) {
+  .fantasy-hero { min-height: 780px; }
+  .fantasy-hero-pin { min-height: 780px; }
+  .fantasy-hero-art { height: 46%; object-position: 52% bottom; }
+  .fantasy-hero-copy {
+    top: 76px;
+    left: 20px;
+    width: calc(100% - 40px);
+  }
+  .fantasy-kicker { margin-bottom: 8px; font-size: 8px; }
+  .fantasy-title { font-size: clamp(58px, 15vw, 76px); }
+  .fantasy-subtitle { margin-top: 12px; font-size: 23px; }
+  .fantasy-description { max-width: 350px; font-size: 10px; line-height: 1.55; }
+  .fantasy-hero-actions { gap: 7px; margin-top: 13px; }
+  .fantasy-button { min-height: 40px; padding-inline: 12px; font-size: 9px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fantasy-static-scene { background-image: url("assets/levelup-hero.svg"); }
+  .fantasy-hero-video { display: none; }
+}
+
+
+/* Final hero placement: reserve the open upper-left sky for copy. */
+@media (min-width: 821px) {
+  .fantasy-hero-copy {
+    top: clamp(62px, 8.5%, 96px);
+    left: clamp(34px, 7vw, 118px);
+    width: min(600px, 46vw);
+  }
+  .fantasy-title {
+    font-size: clamp(74px, 7.1vw, 104px);
+  }
+  .fantasy-subtitle {
+    margin-top: 11px;
+    font-size: clamp(22px, 2.15vw, 30px);
+  }
+  .fantasy-description {
+    max-width: 380px;
+    font-size: 11.5px;
+    line-height: 1.58;
+  }
+  .fantasy-hero-actions { margin-top: 14px; }
+}
