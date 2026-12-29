@@ -102,11 +102,8 @@
   let scrollTicking = false;
   const CUSTOMER_KEY = getOrCreateCustomerKey();
 
-  // Aktifkan lapisan visual sejak halaman dimuat.
-  initAmbientParticles();
-  initCursorAura();
-  initTiltInteractions();
-  initCountUp();
+  // Hero sekarang memakai artwork statis dan CSS saja.
+  // Particle canvas, cursor aura, tilt, dan counter lama sengaja tidak dijalankan.
 
   // Tahun footer dan batas minimal tanggal pemesanan.
   const year = $("#year");
