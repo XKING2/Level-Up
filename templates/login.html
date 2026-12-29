@@ -11,7 +11,7 @@
 </head>
 <body class="login-page">
   <main class="login-card">
-    <div class="login-logo">LEVEL<span>UP</span></div><div class="login-tag">GAMING SERVICE · ADMIN CONSOLE</div>
+    <div class="login-logo">LEVEL<span>UP</span></div><div class="login-tag">LAYANAN GAMING · PANEL ADMIN</div>
     <div class="eyebrow">Area Admin / Akses Privat</div><h1>Selamat datang.</h1><p class="sub">Masuk untuk mengelola pesanan, pekerja, dan operasional LEVELUP.</p>
     {% with messages = get_flashed_messages(with_categories=true) %}{% for category,message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}{% endwith %}
     <form method="post" action="{{ url_for('admin_login_post') }}">
