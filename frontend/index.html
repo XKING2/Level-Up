@@ -4,11 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="LEVELUP Gaming Service - layanan pendamping progres game, coaching, dan mabar dengan harga transparan." />
-  <meta name="theme-color" content="#090e1c" />
+  <meta name="theme-color" content="#b7c5ec" />
   <title>LEVELUP Gaming Service | Main Lebih Terarah</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.171.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.171.0/examples/jsm/"}}</script>
   <link rel="stylesheet" href="style.css" />
 </head>
-<body>
+<body class="fantasy-site">
   <canvas class="ambient-canvas" id="ambientCanvas" aria-hidden="true"></canvas>
   <div class="cursor-aura" id="cursorAura" aria-hidden="true"></div>
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"><span></span></div>
@@ -39,62 +41,53 @@
     </header>
 
     <main>
-      <section class="auren-hero-stage" id="aurenHero">
-        <div class="auren-sticky">
-          <video class="auren-video" id="aurenVideo" muted playsinline preload="metadata" poster="https://cdn.jiro.build/Header%20Section/Auren3d/auren1.png">
-            <source src="https://cdn.jiro.build/Header%20Section/Auren3d/output.mp4" type="video/mp4" />
-          </video>
-          <div class="auren-video-wash"></div>
-          <div class="auren-nav-meta"><span>LEVELUP / GAMING SERVICE</span><span>PLAY SMARTER — GROW TOGETHER</span></div>
-          <div class="auren-scroll-cue"><span class="auren-scroll-line"></span><span>SCROLL TO EXPLORE</span></div>
-          <div class="auren-title-block" id="aurenTitleBlock">
-            <div class="auren-kicker"><span></span> YOUR GAME. YOUR NEXT LEVEL.</div>
-            <h1 class="auren-title" id="aurenTitle">PLAY<br><em>BEYOND</em><br>LIMITS<span>.</span></h1>
-            <p class="auren-lead" id="aurenLead">Level up your play, your way.<br/>Layanan gaming yang terarah, transparan, dan dibuat untuk pemain.</p>
-            <div class="auren-actions">
-              <a class="auren-primary" href="#layanan">EXPLORE SERVICES <span>↗</span></a>
-              <a class="auren-secondary" href="#cara-kerja">HOW IT WORKS</a>
+      
+      <section class="fantasy-hero" id="fantasyHero" aria-label="LEVELUP fantasy gaming hero">
+        <div class="fantasy-hero-pin">
+          <div class="fantasy-sky-glow" aria-hidden="true"></div>
+          <div class="fantasy-cloud cloud-left" aria-hidden="true"></div>
+          <div class="fantasy-cloud cloud-right" aria-hidden="true"></div>
+          <div class="fantasy-cloud cloud-low" aria-hidden="true"></div>
+          <div class="fantasy-sun-disc" aria-hidden="true"></div>
+          <div class="fantasy-horizon" aria-hidden="true"></div>
+
+          <img
+            class="fantasy-knight-fallback"
+            id="knightFallback"
+            src="https://mint.gg/free-3d-models/png/medieval-knight-character-isometric.png?v=1"
+            alt=""
+            aria-hidden="true"
+          />
+          <canvas class="fantasy-canvas" id="fantasyCanvas" aria-label="Adegan 3D seorang knight menghadapi naga di langit fantasi"></canvas>
+
+          <div class="fantasy-top-meta">
+            <span>LEVELUP <i> / </i> GAMING SERVICE</span>
+            <span>SKILL <b>·</b> TRUST <b>·</b> PROGRESS</span>
+          </div>
+
+          <div class="fantasy-hero-copy">
+            <div class="fantasy-kicker"><span></span> YOUR GAME. YOUR NEXT LEVEL.</div>
+            <h1 class="fantasy-title">LEVELUP<span>.</span></h1>
+            <p class="fantasy-subtitle">Waktunya naik ke level berikutnya.</p>
+            <p class="fantasy-description">Teman progres gaming untuk membantu pengalaman bermain jadi lebih terarah. Pilih layanan, tentukan target, dan mulai perjalananmu bersama LEVELUP.</p>
+            <div class="fantasy-hero-actions">
+              <a class="fantasy-button fantasy-button-primary" href="#layanan">Jelajahi Layanan <span>↗</span></a>
+              <a class="fantasy-button fantasy-button-ghost" href="#cara-kerja">Cara Kerja <span>↓</span></a>
             </div>
           </div>
-          <div class="auren-side-note"><span>01 / 03</span><i></i><span>THE PLAYER EXPERIENCE</span></div>
-          <div class="auren-bottom-mark"><b>LU</b><span>LEVELUP<br/>GAMING SERVICE</span></div>
-        </div>
-      </section>
 
-      <section class="hero container hero-legacy">
-        <div class="hero-copy">
-          <div class="eyebrow"><span class="eyebrow-dot"></span> YOUR GAME, YOUR NEXT LEVEL</div>
-          <h1>Waktunya naik<br />ke <span>level berikutnya.</span></h1>
-          <p class="hero-text">Teman progres gaming untuk membantu pengalaman bermain jadi lebih terarah. Pilih layanan, tentukan target, dan mulai perjalananmu bersama LEVELUP.</p>
-          <div class="hero-actions">
-            <a class="button button-primary" href="#layanan">Jelajahi Layanan <span>↗</span></a>
-            <a class="button button-ghost" href="#cara-kerja"><span class="play-icon">▶</span> Cara kerja</a>
+          <div class="fantasy-side-caption">
+            <span class="fantasy-caption-line"></span>
+            <span>THE QUEST BEGINS</span>
           </div>
-          <div class="hero-proof">
-            <div class="proof-icon">✦</div>
-            <div><strong>Simple. Transparan. Terarah.</strong><small>Mulai dari kebutuhan bermainmu.</small></div>
+          <div class="fantasy-scroll-cue">
+            <span class="fantasy-scroll-mouse"><i></i></span>
+            <span>SCROLL TO EXPLORE</span>
           </div>
-        </div>
-
-        <div class="hero-art" aria-label="Ilustrasi kartu level gaming">
-          <div class="art-glow"></div>
-          <div class="energy-ring energy-ring-a" aria-hidden="true"></div>
-          <div class="energy-ring energy-ring-b" aria-hidden="true"></div>
-          <div class="holo-cube" aria-hidden="true"><span></span><span></span><span></span></div>
-          <div class="hero-hud hud-left" aria-hidden="true"><small>LIVE SESSION</small><strong><i class="live-pulse"></i> READY TO PLAY</strong></div>
-          <div class="hero-hud hud-right" aria-hidden="true"><small>PLAYER XP</small><strong>+<span data-count="2480">0</span></strong><em>THIS WEEK</em></div>
-          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
-          <div class="level-card">
-            <div class="card-top"><span>LEVELUP / PLAYER CARD</span><span class="online-dot">● ONLINE</span></div>
-            <div class="rank-emblem"><div class="rank-diamond"><span>✦</span></div><i class="rank-spark spark-a">✧</i><i class="rank-spark spark-b">✦</i></div>
-            <div class="rank-label">NEXT RANK</div>
-            <div class="rank-name">LEGEND <span>→</span></div>
-            <div class="rank-progress"><div></div></div>
-            <div class="rank-meta"><span>PROGRESS</span><strong>LEVEL UP INCOMING</strong></div>
+          <div class="fantasy-scene-count"><strong id="fantasySceneCount">01</strong><span> / 03</span></div>
+          <div class="fantasy-loading" id="fantasyLoading" aria-live="polite">
+            <span class="fantasy-loading-dot"></span> Preparing the world
           </div>
-          <div class="floating-chip chip-top"><span>✦</span> PLAY SMARTER</div>
-          <div class="floating-chip chip-bottom"><span class="chip-check">✓</span> TARGET TERCAPAI</div>
-          <div class="hero-grid-pattern"></div>
         </div>
       </section>
 
@@ -354,6 +347,7 @@
     </svg>
   </a>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="hero-scene.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
