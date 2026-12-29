@@ -1007,7 +1007,7 @@ body.fantasy-site .scroll-progress span{background:linear-gradient(90deg,#95b86b
 @keyframes castleHover{0%,100%{translate:0 0}50%{translate:0 -7px}}
 .fantasy-dragon-art{
   position:absolute;z-index:3;left:0;top:0;width:clamp(190px,23vw,390px);height:auto;object-fit:contain;
-  offset-path:ellipse(35% 25% at 65% 62%);offset-anchor:center;offset-rotate:auto;
+  offset-path:ellipse(26% 18% at 60% 65%);offset-anchor:center;offset-rotate:auto;
   animation:dragonOrbit 28s linear infinite;
   filter:drop-shadow(0 14px 18px rgba(37,50,80,.18));
   will-change:offset-distance;
@@ -1137,7 +1137,7 @@ body.fantasy-site .whatsapp-float{z-index:90}
   .fantasy-hero-copy{width:min(700px,84vw);top:8.5%}
   .fantasy-title{font-size:clamp(78px,13vw,132px)}
   .fantasy-castle-art{width:68vw;left:52%;bottom:-8%}
-  .fantasy-dragon-art{width:clamp(170px,28vw,320px);offset-path:ellipse(37% 22% at 67% 64%)}
+  .fantasy-dragon-art{width:clamp(170px,28vw,320px);offset-path:ellipse(25% 18% at 60% 68%)}
   .fantasy-knight-art{left:1.5%;width:30vw;bottom:-6%}
 }
 @media(max-width:700px){
@@ -1157,7 +1157,7 @@ body.fantasy-site .whatsapp-float{z-index:90}
   .fantasy-hero-actions{gap:8px;margin-top:13px;flex-wrap:wrap}
   .fantasy-button{min-height:36px;padding:8px 11px;gap:10px;font-size:7px}
   .fantasy-castle-art{width:104vw;left:53%;bottom:-4%}
-  .fantasy-dragon-art{width:clamp(165px,44vw,250px);offset-path:ellipse(39% 20% at 66% 68%);animation-duration:34s}
+  .fantasy-dragon-art{width:clamp(165px,44vw,250px);offset-path:ellipse(23% 17% at 60% 70%);animation-duration:34s}
   .fantasy-knight-art{width:42vw;left:-3%;bottom:-5%}
   .fantasy-side-caption{left:16px;bottom:28px;font-size:5px;letter-spacing:1.2px;gap:7px}
   .fantasy-caption-line{width:20px}
@@ -1191,4 +1191,17 @@ body.fantasy-site .whatsapp-float{z-index:90}
   .fantasy-dragon-art{offset-path:none;left:auto;right:6%;top:50%;transform:translateY(-50%);width:32vw}
   .fantasy-hero{height:auto;min-height:650px}
   .fantasy-hero-pin{position:relative;top:auto;height:calc(100svh - 68px);min-height:650px}
+}
+
+/* Pause decorative motion outside the visible hero to save CPU. */
+.fantasy-sky,.fantasy-cloud,.fantasy-castle-art,.fantasy-dragon-art,.fantasy-scroll-mouse i{animation-play-state:paused}
+.fantasy-hero.is-in-view .fantasy-sky,
+.fantasy-hero.is-in-view .fantasy-cloud,
+.fantasy-hero.is-in-view .fantasy-castle-art,
+.fantasy-hero.is-in-view .fantasy-dragon-art,
+.fantasy-hero.is-in-view .fantasy-scroll-mouse i{animation-play-state:running}
+.fantasy-dragon-art{pointer-events:none!important}
+@supports not (offset-path:ellipse(20% 20% at 50% 50%)){
+  .fantasy-dragon-art{offset-path:none;left:auto;right:5%;top:48%;animation:dragonFallback 22s ease-in-out infinite alternate}
+  @keyframes dragonFallback{0%{transform:translate3d(0,-12px,0) rotate(-5deg)}100%{transform:translate3d(-7vw,10px,0) rotate(4deg)}}
 }
