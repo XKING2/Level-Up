@@ -160,3 +160,13 @@ Setelah nomor disimpan, tombol mengambang dan tombol `Kirim WhatsApp` pada ringk
 
 Nomor tujuan belum diisi pada paket ini karena nomor WhatsApp bisnis harus berasal dari pemilik usaha. Selama masih kosong, tombol tetap terlihat tetapi akan menampilkan petunjuk konfigurasi ketika diklik.
 
+
+
+## Fantasy landing hero assets
+
+The customer landing hero loads these free 3D models through their public asset URLs:
+
+- **Realistic Knight** — Mint, GLB, CC0 1.0, static mesh (2.2 MB; 19,632 triangles). No attribution required. Source: https://mint.gg/free-3d-models/medieval-knight-character
+- **Sunkeeper III** — Carve, GLB, CC0 1.0, animated dragon with a 1.6-second flight loop (8.03 MB; 94,176 triangles). No attribution required. Source: https://www.getcarve.app/assets/sunkeeper-iii
+
+The 3D hero uses Three.js and GLTFLoader via jsDelivr. The knight asset is static; camera movement, cloud layers, atmospheric particles, and the dragon flight loop provide the cinematic motion. A live network connection is needed to load the CDN libraries and models.
