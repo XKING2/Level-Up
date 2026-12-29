@@ -2461,7 +2461,7 @@ body.fantasy-site {
 
 /* Hero finishing pass: transparent editorial title over the animated scene. */
 .fantasy-static-scene {
-  background: #b8bdd5 url("assets/levelup-hero-poster.jpg") center 48% / cover no-repeat;
+  background: #b8bdd5 url("assets/levelup-hero.svg") center 48% / cover no-repeat;
 }
 .fantasy-hero-art,
 .fantasy-hero-video {
@@ -2558,6 +2558,6 @@ body.fantasy-site {
   .fantasy-button { min-height: 40px; padding-inline: 12px; font-size: 9px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .fantasy-static-scene { background-image: url("assets/levelup-hero-poster.jpg"); }
+  .fantasy-static-scene { background-image: url("assets/levelup-hero.svg"); }
   .fantasy-hero-video { display: none; }
 }
