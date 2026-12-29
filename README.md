@@ -170,3 +170,14 @@ The customer landing hero loads these free 3D models through their public asset 
 - **Sunkeeper III** — Carve, GLB, CC0 1.0, animated dragon with a 1.6-second flight loop (8.03 MB; 94,176 triangles). No attribution required. Source: https://www.getcarve.app/assets/sunkeeper-iii
 
 The 3D hero uses Three.js and GLTFLoader via jsDelivr. The knight asset is static; camera movement, cloud layers, atmospheric particles, and the dragon flight loop provide the cinematic motion. A live network connection is needed to load the CDN libraries and models.
+
+
+## Lightweight fantasy hero artwork
+
+The public landing page now uses transparent 3D-rendered cutout images (no WebGL or live 3D models):
+
+- **Bran Castle** — transparent PNG render from the Mint 3D model library (CC0 1.0): https://mint.gg/free-3d-models/png/bran-castle.png?v=2026-12-09
+- **Flying Dragon** — transparent PNG render from the Mint 3D model library (CC0 1.0): https://mint.gg/free-3d-models/png/flying-dragon-three-quarter-left.png?v=1
+- **Armored Fantasy Knight (rear three-quarter view)** — transparent PNG render from the Mint 3D model library (CC0 1.0): https://mint.gg/free-3d-models/png/armored-fantasy-knight-three-quarter-rear.png?v=1
+
+Each image is a static render. CSS motion-path animates only the dragon image around the castle; cloud layers and castle use subtle CSS-only movement. The hero no longer downloads Three.js, GLTFLoader, or GLB models, and no JavaScript animation loop is used.
