@@ -1139,3 +1139,19 @@
 
   updateQuote();
 })();
+
+/* Keep the lightweight CSS fantasy scene idle when the hero is off-screen. */
+(() => {
+  const hero = document.querySelector(".fantasy-hero-static");
+  if (!hero) return;
+  if (!("IntersectionObserver" in window)) {
+    hero.classList.add("is-in-view");
+    return;
+  }
+  const observer = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      hero.classList.toggle("is-in-view", entry.isIntersecting);
+    }
+  }, { rootMargin: "120px 0px", threshold: 0 });
+  observer.observe(hero);
+})();
