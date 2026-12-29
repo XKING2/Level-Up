@@ -19,6 +19,8 @@ if (stage && canvas) {
   let pageVisible = !document.hidden;
   let sceneVisible = true;
   let dragonMixer = null;
+  let dragonAction = null;
+  let dragonClipDuration = 0;
   let dragonGroup = null;
   let knightGroup = null;
   let dragonReady = false;
@@ -120,6 +122,10 @@ if (stage && canvas) {
     const totalTravel = Math.max(1, stage.offsetHeight - window.innerHeight);
     const progress = THREE.MathUtils.clamp(-rect.top / totalTravel, 0, 1);
     lastScrollProgress = progress;
+    if (dragonAction && dragonMixer && dragonClipDuration > 0) {
+      dragonAction.time = Math.min(progress * dragonClipDuration, dragonClipDuration - 0.0001);
+      dragonMixer.update(0);
+    }
     const smooth = progress * progress * (3 - 2 * progress);
     if (renderer) {
       const mobileFactor = isMobile ? 0.42 : 1;
@@ -144,7 +150,6 @@ if (stage && canvas) {
     const delta = Math.min(clock.getDelta(), 0.05);
     elapsed += delta;
 
-    if (dragonMixer) dragonMixer.update(delta);
     if (dragonGroup) {
       dragonGroup.position.y = (isMobile ? 1.6 : 2.0) + Math.sin(elapsed * 0.65) * 0.08;
       dragonGroup.rotation.y = Math.sin(elapsed * 0.27) * 0.045;
@@ -152,7 +157,7 @@ if (stage && canvas) {
     }
     if (knightGroup) {
       knightGroup.position.y = Math.sin(elapsed * 1.05) * 0.018;
-      knightGroup.rotation.y = Math.PI + Math.sin(elapsed * 0.25) * 0.025;
+      knightGroup.rotation.y = Math.PI + Math.sin(elapsed * 0.25) * 0.025 + lastScrollProgress * 0.12;
     }
 
     renderer.render(scene, camera);
@@ -209,9 +214,12 @@ if (stage && canvas) {
 
         if (gltf.animations && gltf.animations.length) {
           dragonMixer = new THREE.AnimationMixer(dragon);
-          const dragonAction = dragonMixer.clipAction(gltf.animations[0]);
-          dragonAction.setLoop(THREE.LoopRepeat, Infinity);
+          dragonClipDuration = gltf.animations[0].duration || 1.6;
+          dragonAction = dragonMixer.clipAction(gltf.animations[0]);
+          dragonAction.setLoop(THREE.LoopOnce, 1);
+          dragonAction.clampWhenFinished = true;
           dragonAction.play();
+          dragonAction.paused = true;
         }
         dragonReady = true;
         setReadyState();
