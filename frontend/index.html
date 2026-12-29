@@ -52,15 +52,18 @@
           <div class="fantasy-stars" aria-hidden="true"></div>
 
           <div class="fantasy-static-scene" aria-hidden="true">
-          <img
-            class="fantasy-hero-art"
-            src="assets/levelup-hero.svg"
-            alt=""
-            width="1600"
-            height="900"
-            fetchpriority="high"
-            decoding="async"
-          />
+          <video
+            class="fantasy-hero-art fantasy-hero-video"
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="auto"
+            poster="assets/levelup-hero-poster.jpg"
+            aria-hidden="true"
+          >
+            <source src="assets/levelup-hero-loop.mp4" type="video/mp4" />
+          </video>
         </div>
 
           <div class="fantasy-top-meta">
