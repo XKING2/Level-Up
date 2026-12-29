@@ -870,3 +870,72 @@ body.fantasy-site .whatsapp-float{z-index:90}
   .fantasy-hero-pin{position:relative;top:auto;height:calc(100svh - 68px);min-height:650px}
   .fantasy-canvas{opacity:.9}
 }
+
+/* Composition polish: model scene is an animated background, never a control. */
+.fantasy-hero-pin{isolation:isolate}
+.fantasy-canvas{
+  z-index:1!important;
+  pointer-events:none!important;
+  user-select:none!important;
+  -webkit-user-drag:none;
+  cursor:default!important;
+}
+.fantasy-hero-copy,.fantasy-top-meta,.fantasy-side-caption,.fantasy-scroll-cue,.fantasy-scene-count{
+  z-index:12!important;
+}
+.fantasy-hero-copy{
+  top:7.2%;
+  width:min(720px,74vw);
+  pointer-events:auto;
+}
+.fantasy-hero-copy::before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:-24px -88px -20px;
+  border-radius:50%;
+  background:radial-gradient(ellipse,rgba(217,221,244,.42) 0%,rgba(217,221,244,.18) 48%,transparent 74%);
+  filter:blur(16px);
+  pointer-events:none;
+}
+.fantasy-title{
+  position:relative;
+  font-size:clamp(76px,10.5vw,146px);
+  letter-spacing:-.055em;
+  text-shadow:0 4px 26px rgba(62,72,116,.22);
+}
+.fantasy-description{max-width:410px}
+.fantasy-loading{
+  top:58px!important;
+  right:clamp(22px,5vw,76px)!important;
+  z-index:13!important;
+  font-size:6px!important;
+  letter-spacing:1.2px!important;
+  padding:4px 7px;
+  border-radius:20px;
+  background:rgba(245,246,250,.38);
+  backdrop-filter:blur(8px);
+}
+.fantasy-scene-count{right:clamp(76px,8vw,122px)!important}
+.fantasy-hero-pin::after{
+  content:"";
+  position:absolute;
+  z-index:3;
+  pointer-events:none;
+  inset:0;
+  background:linear-gradient(180deg,rgba(245,246,250,.12),transparent 22%,transparent 78%,rgba(247,225,208,.12));
+}
+.fantasy-canvas{z-index:2!important}
+.fantasy-knight-fallback{z-index:2!important}
+@media(max-width:900px){
+ .fantasy-hero-copy{width:min(700px,82vw);top:8.5%}
+ .fantasy-scene-count{right:80px!important}
+}
+@media(max-width:700px){
+ .fantasy-hero-copy{top:9.5%;width:calc(100% - 30px)}
+ .fantasy-hero-copy::before{inset:-16px -12px -14px}
+ .fantasy-title{font-size:clamp(65px,15.8vw,108px)}
+ .fantasy-description{max-width:310px}
+ .fantasy-loading{top:40px!important;right:16px!important}
+ .fantasy-scene-count{right:73px!important}
+}

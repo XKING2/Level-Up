@@ -8,6 +8,7 @@ const loadingLabel = document.getElementById("fantasyLoading");
 const knightFallback = document.getElementById("knightFallback");
 
 if (stage && canvas) {
+  // Decorative background scene: no user pointer, drag, or click interaction.
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const isMobile = window.matchMedia("(max-width: 700px)").matches;
   const KNIGHT_URL = "https://mint.gg/free-3d-models/download/medieval-knight-character.glb";
@@ -206,10 +207,10 @@ if (stage && canvas) {
       (gltf) => {
         dragonGroup = new THREE.Group();
         const dragon = gltf.scene;
-        centerModelOnGround(dragon, isMobile ? 3.0 : 4.05);
+        centerModelOnGround(dragon, isMobile ? 3.1 : 3.65);
         dragonGroup.add(dragon);
-        dragonGroup.position.set(isMobile ? 0.35 : 1.25, isMobile ? 1.45 : 1.85, -3.15);
-        dragonGroup.scale.setScalar(isMobile ? 0.82 : 1);
+        dragonGroup.position.set(isMobile ? 1.45 : 2.35, isMobile ? 1.85 : 2.05, -4.1);
+        dragonGroup.scale.setScalar(isMobile ? 0.58 : 0.68);
         scene.add(dragonGroup);
 
         if (gltf.animations && gltf.animations.length) {
@@ -238,11 +239,11 @@ if (stage && canvas) {
       (gltf) => {
         knightGroup = new THREE.Group();
         const knight = gltf.scene;
-        centerModelOnGround(knight, isMobile ? 2.55 : 2.95);
+        centerModelOnGround(knight, isMobile ? 2.45 : 2.75);
         knight.rotation.y = Math.PI;
         knightGroup.add(knight);
-        knightGroup.position.set(isMobile ? -1.25 : -2.65, isMobile ? -0.28 : -0.42, isMobile ? 2.2 : 2.6);
-        knightGroup.scale.setScalar(isMobile ? 0.88 : 1);
+        knightGroup.position.set(isMobile ? -1.05 : -1.95, isMobile ? -0.08 : -0.12, isMobile ? 2.25 : 2.8);
+        knightGroup.scale.setScalar(isMobile ? 0.82 : 0.9);
         scene.add(knightGroup);
         knightReady = true;
         if (knightFallback) knightFallback.style.opacity = "0";
