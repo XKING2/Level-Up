@@ -2433,3 +2433,27 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .ticker-track { animation: none; }
   .payment-success-overlay.show .payment-success-confetti i { animation: none; }
 }
+
+
+/* Explicit component variants and page-shell hooks from the current markup. */
+body.fantasy-site {
+  background: var(--ivory);
+  color: var(--ink);
+}
+.site-shell { min-height: 100vh; }
+.fantasy-hero-static { display: block; }
+.service-card.service-featured {
+  border-color: rgba(119, 125, 92, .4);
+  background: linear-gradient(145deg, #fffdf9, #f1eee5);
+  box-shadow: 0 18px 48px rgba(41, 48, 68, .1);
+}
+.modal-intro {
+  margin: 0 0 22px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.7;
+}
+.pay-demo-button { width: 100%; }
+.method-qris { background: #f4eee0; color: #98753c; }
+.method-va { background: #e9edf5; color: #596b8c; }
+.method-wallet { background: #e9efe6; color: #627a58; }
