@@ -160,24 +160,12 @@ Setelah nomor disimpan, tombol mengambang dan tombol `Kirim WhatsApp` pada ringk
 
 Nomor tujuan belum diisi pada paket ini karena nomor WhatsApp bisnis harus berasal dari pemilik usaha. Selama masih kosong, tombol tetap terlihat tetapi akan menampilkan petunjuk konfigurasi ketika diklik.
 
-
-
-## Fantasy landing hero assets
-
-The customer landing hero loads these free 3D models through their public asset URLs:
-
-- **Realistic Knight** — Mint, GLB, CC0 1.0, static mesh (2.2 MB; 19,632 triangles). No attribution required. Source: https://mint.gg/free-3d-models/medieval-knight-character
-- **Sunkeeper III** — Carve, GLB, CC0 1.0, animated dragon with a 1.6-second flight loop (8.03 MB; 94,176 triangles). No attribution required. Source: https://www.getcarve.app/assets/sunkeeper-iii
-
-The 3D hero uses Three.js and GLTFLoader via jsDelivr. The knight asset is static; camera movement, cloud layers, atmospheric particles, and the dragon flight loop provide the cinematic motion. A live network connection is needed to load the CDN libraries and models.
-
-
 ## Lightweight fantasy hero artwork
 
-The public landing page now uses transparent 3D-rendered cutout images (no WebGL or live 3D models):
+The public landing page uses three static transparent 3D renders with no WebGL, GLTFLoader, GLB download, or JavaScript render loop:
 
-- **Bran Castle** — transparent PNG render from the Mint 3D model library (CC0 1.0): https://mint.gg/free-3d-models/png/bran-castle.png?v=2026-12-09
-- **Flying Dragon** — transparent PNG render from the Mint 3D model library (CC0 1.0): https://mint.gg/free-3d-models/png/flying-dragon-three-quarter-left.png?v=1
-- **Armored Fantasy Knight (rear three-quarter view)** — transparent PNG render from the Mint 3D model library (CC0 1.0): https://mint.gg/free-3d-models/png/armored-fantasy-knight-three-quarter-rear.png?v=1
+- **Bran Castle** — transparent PNG render, CC0 1.0: https://mint.gg/free-3d-models/png/bran-castle.png?v=2026-12-09
+- **Flying Dragon** — transparent PNG render, CC0 1.0: https://mint.gg/free-3d-models/png/flying-dragon-three-quarter-left.png?v=1
+- **Armored Fantasy Knight (rear three-quarter view)** — transparent PNG render, CC0 1.0: https://mint.gg/free-3d-models/png/armored-fantasy-knight-three-quarter-rear.png?v=1
 
-Each image is a static render. CSS motion-path animates only the dragon image around the castle; cloud layers and castle use subtle CSS-only movement. The hero no longer downloads Three.js, GLTFLoader, or GLB models, and no JavaScript animation loop is used.
+The dragon follows a CSS elliptical motion path around the castle. The knight remains still. Clouds and the castle use subtle CSS-only transforms. An IntersectionObserver pauses decorative animations when the hero is off-screen, and the scene respects the user's reduced-motion preference. The images are served by Mint's CDN and need an internet connection on first load.
