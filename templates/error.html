@@ -1,1 +1,20 @@
-<!doctype html><html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{{ code }} · LEVELUP</title><body style="margin:0;min-height:100vh;display:grid;place-items:center;background:#090e1c;color:#f4f7ff;font:15px system-ui"><main style="max-width:520px;padding:32px;border:1px solid #ffffff22;border-radius:18px;background:#111b2e"><h1>{{ code }} · Terjadi kendala</h1><p style="color:#9aa8c2">{{ message }}</p><a style="color:#71e6d1" href="/admin">Kembali ke dashboard</a></main></body></html>
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{{ code }} · LEVELUP</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='admin.css') }}">
+</head>
+<body class="error-page">
+  <main class="error-card">
+    <span class="error-code">LEVELUP · {{ code }}</span>
+    <h1>Terjadi kendala.</h1>
+    <p>{{ message }}</p>
+    <a class="btn btn-primary" href="/admin">Kembali ke dashboard</a>
+  </main>
+</body>
+</html>
