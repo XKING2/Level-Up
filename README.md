@@ -160,12 +160,18 @@ Setelah nomor disimpan, tombol mengambang dan tombol `Kirim WhatsApp` pada ringk
 
 Nomor tujuan belum diisi pada paket ini karena nomor WhatsApp bisnis harus berasal dari pemilik usaha. Selama masih kosong, tombol tetap terlihat tetapi akan menampilkan petunjuk konfigurasi ketika diklik.
 
-## Lightweight fantasy hero artwork
+## Interactive 3D dragon + castle hero
 
-The public landing page uses three static transparent 3D renders with no WebGL, GLTFLoader, GLB download, or JavaScript render loop:
+The customer landing hero uses Three.js `0.188.0`, `GLTFLoader`, and `DRACOLoader` to load the animated LEVELUP dragon-and-castle GLB. The model contains one merged 10-second animation clip (300 frames at 30 FPS), including the perched → takeoff → one orbit → landing → perched sequence and a 24-joint Arkveld rig.
 
-- **Bran Castle** — transparent PNG render, CC0 1.0: https://mint.gg/free-3d-models/png/bran-castle.png?v=2026-12-09
-- **Flying Dragon** — transparent PNG render, CC0 1.0: https://mint.gg/free-3d-models/png/flying-dragon-three-quarter-left.png?v=1
-- **Armored Fantasy Knight (rear three-quarter view)** — transparent PNG render, CC0 1.0: https://mint.gg/free-3d-models/png/armored-fantasy-knight-three-quarter-rear.png?v=1
+Place the optimized model at:
 
-The dragon follows a CSS elliptical motion path around the castle. The knight remains still. Clouds and the castle use subtle CSS-only transforms. An IntersectionObserver pauses decorative animations when the hero is off-screen, and the scene respects the user's reduced-motion preference. The images are served by Mint's CDN and need an internet connection on first load.
+```text
+frontend/assets/models/LEVELUP_SIMPLE_FINAL_WEB.glb
+```
+
+The model file is intentionally not stored in this source-only integration commit. Download the optimized GLB from the conversation artifact and copy it into that exact path before deploying. The optimized asset is about 20.7 MB; it uses Draco-compressed geometry, so the frontend configures the matching Three.js Draco decoder.
+
+The hero keeps `assets/levelup-hero-poster.webp` visible while the GLB loads or when WebGL is unavailable. The 3D canvas is decorative and does not block the navigation, CTA buttons, or order form. Pointer movement over the hero gently offsets the `head` bone after the imported animation is applied. When the hero is off-screen, the render loop pauses; the page also respects `prefers-reduced-motion`.
+
+Three.js is loaded as pinned ES modules from jsDelivr. No npm build step or Flask backend change is required.
