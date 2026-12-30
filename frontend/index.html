@@ -10,6 +10,14 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" /> 
 <link rel="preload" as="image" href="assets/levelup-hero-poster.webp" fetchpriority="high" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/"
+      }
+    }
+  </script>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body class="fantasy-site">
@@ -52,20 +60,23 @@
           <div class="fantasy-sun-glow" aria-hidden="true"></div>
           <div class="fantasy-stars" aria-hidden="true"></div>
 
-          <div class="fantasy-static-scene" aria-hidden="true">
-          <video
-            class="fantasy-hero-art fantasy-hero-video"
-            autoplay
-            muted
-            loop
-            playsinline
-            preload="auto"
-            poster="assets/levelup-hero-poster.webp"
+          <div
+            class="fantasy-static-scene"
+            id="fantasy3DScene"
+            data-model-url="assets/models/LEVELUP_SIMPLE_FINAL_WEB.glb"
             aria-hidden="true"
           >
-            <source src="assets/levelup-hero-loop.mp4" type="video/mp4" />
-          </video>
-        </div>
+            <img
+              class="fantasy-hero-art fantasy-hero-fallback"
+              src="assets/levelup-hero-poster.webp"
+              alt=""
+              decoding="async"
+              fetchpriority="high"
+            />
+            <div class="fantasy-hero-3d-status" id="fantasy3DStatus" role="status">
+              Preparing 3D scene…
+            </div>
+          </div>
 
           <div class="fantasy-top-meta">
             <span>LEVELUP <i> / </i> GAMING SERVICE</span>
@@ -351,6 +362,7 @@
     </svg>
   </a>
   <div class="toast" id="toast" role="status" aria-live="polite"></div> 
+<script type="module" src="hero-3d.js"></script>
 <script src="script.js"></script>
 </body>
 </html>
